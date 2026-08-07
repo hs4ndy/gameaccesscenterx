@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink, Gamepad2 } from 'lucide-react'
-import { getItemOfTheDay, typeConfig } from '../data/library'
+import { getItemOfTheDay, typeConfig, DEFAULT_TYPE_STYLE } from '../data/library'
 
 export default function Dashboard() {
   const item = getItemOfTheDay()
-  const cfg = typeConfig[item.type] || typeConfig['Game Website']
+  const cfg = item ? (typeConfig[item.type] || DEFAULT_TYPE_STYLE) : DEFAULT_TYPE_STYLE
 
   return (
     <div className="min-h-screen">
@@ -39,64 +39,66 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* Item of the Day */}
-      <section className="px-8 py-10">
-        <div className="mx-auto max-w-2xl">
-          <div className="mb-4 flex items-center gap-2">
-            <span className="text-sm font-semibold text-white">
-              {item.type} of the Day
-            </span>
-            <span className="ml-1 rounded-full bg-[#1e1e1e] px-2 py-0.5 text-xs text-gray-400">
-              Featured today · Changes daily
-            </span>
-          </div>
+      {/* Item of the Day — hidden if the library is empty */}
+      {item && (
+        <section className="px-8 py-10">
+          <div className="mx-auto max-w-2xl">
+            <div className="mb-4 flex items-center gap-2">
+              <span className="text-sm font-semibold text-white">
+                {item.type} of the Day
+              </span>
+              <span className="ml-1 rounded-full bg-[#1e1e1e] px-2 py-0.5 text-xs text-gray-400">
+                Featured today · Changes daily
+              </span>
+            </div>
 
-          <div className={`card-hover rounded-xl border border-[#2a2a2a] bg-[#141414] p-6`}>
-            <div className="flex items-start gap-4">
-              <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl ${cfg.bg}`}>
-                {cfg.emoji}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-xl font-bold text-white">{item.title}</h2>
+            <div className={`card-hover rounded-xl border border-[#2a2a2a] bg-[#141414] p-6`}>
+              <div className="flex items-start gap-4">
+                <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl ${cfg.bg}`}>
+                  {cfg.emoji}
                 </div>
-                <p className="mt-1 text-sm text-gray-400">{item.description}</p>
-                <span className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${cfg.color} ${cfg.bg}`}>
-                  {item.type}
-                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h2 className="text-xl font-bold text-white">{item.title}</h2>
+                  </div>
+                  <p className="mt-1 text-sm text-gray-400">{item.description}</p>
+                  <span className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${cfg.color} ${cfg.bg}`}>
+                    {item.type}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-center gap-3">
+                {item.internal ? (
+                  <Link
+                    to={item.url}
+                    className="inline-flex items-center gap-2 rounded-lg bg-green-500 px-4 py-2 text-sm font-semibold text-black hover:bg-green-400 transition-colors"
+                  >
+                    Play Now
+                    <ArrowRight size={14} />
+                  </Link>
+                ) : (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-green-500 px-4 py-2 text-sm font-semibold text-black hover:bg-green-400 transition-colors"
+                  >
+                    Visit Site
+                    <ExternalLink size={14} />
+                  </a>
+                )}
+                <Link
+                  to="/Library"
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  See all →
+                </Link>
               </div>
             </div>
-
-            <div className="mt-5 flex items-center gap-3">
-              {item.internal ? (
-                <Link
-                  to={item.url}
-                  className="inline-flex items-center gap-2 rounded-lg bg-green-500 px-4 py-2 text-sm font-semibold text-black hover:bg-green-400 transition-colors"
-                >
-                  Play Now
-                  <ArrowRight size={14} />
-                </Link>
-              ) : (
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg bg-green-500 px-4 py-2 text-sm font-semibold text-black hover:bg-green-400 transition-colors"
-                >
-                  Visit Site
-                  <ExternalLink size={14} />
-                </a>
-              )}
-              <Link
-                to="/Library"
-                className="text-sm text-gray-400 hover:text-white transition-colors"
-              >
-                See all →
-              </Link>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Quick links */}
       <section className="px-8 pb-16">

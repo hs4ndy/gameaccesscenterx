@@ -1,6 +1,9 @@
 import { Info as InfoIcon, Gamepad2, BookOpen, Star } from 'lucide-react'
+import { libraryItems } from '../data/library'
 
 export default function Info() {
+  const count = libraryItems.length
+
   return (
     <div className="min-h-screen px-8 py-10">
       <div className="mx-auto max-w-3xl">
@@ -35,7 +38,7 @@ export default function Info() {
           {/* Feature highlights */}
           <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {[
-              { Icon: BookOpen, label: 'Curated Library', desc: '7 games & websites' },
+              { Icon: BookOpen, label: 'Curated Library', desc: `${count} ${count === 1 ? 'item' : 'items'} available` },
               { Icon: Star, label: 'Item of the Day', desc: 'Changes every 24h' },
               { Icon: Gamepad2, label: 'Built-in Games', desc: 'Play directly in-app' },
             ].map(({ Icon, label, desc }) => (

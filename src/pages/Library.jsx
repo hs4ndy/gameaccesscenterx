@@ -1,13 +1,17 @@
 import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, ExternalLink, Play, SlidersHorizontal } from 'lucide-react'
-import { libraryItems, typeConfig } from '../data/library'
-
-const FILTER_OPTIONS = ['All', 'Game', 'Game Website', 'Proxys']
+import { libraryItems, typeConfig, DEFAULT_TYPE_STYLE } from '../data/library'
 
 export default function Library() {
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('All')
+
+  // Only offer filters for types that actually have items right now
+  const filterOptions = useMemo(
+    () => ['All', ...Object.keys(typeConfig).filter(t => libraryItems.some(i => i.type === t))],
+    []
+  )
 
   const filtered = useMemo(() => {
     return libraryItems.filter(item => {
@@ -25,7 +29,9 @@ export default function Library() {
       {/* Header */}
       <div className="mx-auto max-w-5xl">
         <h1 className="mb-1 text-4xl font-extrabold text-green-400 glow-text">Library</h1>
-        <p className="mb-6 text-sm text-gray-500">{libraryItems.length} items available</p>
+        <p className="mb-6 text-sm text-gray-500">
+          {libraryItems.length} {libraryItems.length === 1 ? 'item' : 'items'} available
+        </p>
 
         {/* Search + Filter */}
         <div className="mb-8 flex flex-col gap-3 sm:flex-row">
@@ -42,7 +48,7 @@ export default function Library() {
           <div className="flex items-center gap-2">
             <SlidersHorizontal size={14} className="text-gray-500 shrink-0" />
             <div className="flex gap-1.5 flex-wrap">
-              {FILTER_OPTIONS.map(opt => (
+              {filterOptions.map(opt => (
                 <button
                   key={opt}
                   onClick={() => setFilter(opt)}
@@ -93,7 +99,7 @@ export default function Library() {
 }
 
 function LibraryCard({ item }) {
-  const cfg = typeConfig[item.type] || typeConfig['Game Website']
+  const cfg = typeConfig[item.type] || DEFAULT_TYPE_STYLE
 
   return (
     <div className={`card-hover flex flex-col rounded-xl border border-[#2a2a2a] bg-[#141414] overflow-hidden`}>
