@@ -108,7 +108,6 @@ export default function Dashboard() {
             {[
               { to: '/Library',  label: 'Library',  emoji: '📚', desc: 'Browse all items' },
               { to: '/Events',   label: 'Events',   emoji: '📅', desc: 'Upcoming events' },
-              { to: '/Memorial', label: 'Memorial', emoji: '🪦', desc: 'Pay your respects' },
               { to: '/News',     label: 'News',     emoji: '📰', desc: 'Latest updates' },
               { to: '/Beta',     label: 'Beta',     emoji: '🧪', desc: 'Leave feedback' },
               { to: '/Info',     label: 'Info',     emoji: 'ℹ️',  desc: 'About GACX' },

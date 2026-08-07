@@ -73,7 +73,7 @@ src/
     Dashboard.jsx      home / hero / item of the day
     Library.jsx        searchable + filterable grid
     TicTacToe.jsx      built-in game
-    News.jsx  Events.jsx  Memorial.jsx  Info.jsx  Beta.jsx
+    News.jsx  Events.jsx  Info.jsx  Beta.jsx
 ```
 
 ## Deploying

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Outlet, NavLink, useLocation } from 'react-router-dom'
 import {
-  Home, BookOpen, Newspaper, Calendar, Milestone,
+  Home, BookOpen, Newspaper, Calendar,
   Info, FlaskConical, Gamepad2, Menu, X, ChevronRight,
 } from 'lucide-react'
 
@@ -10,7 +10,6 @@ const navItems = [
   { to: '/Library',   label: 'Library',  Icon: BookOpen },
   { to: '/News',      label: 'News',     Icon: Newspaper },
   { to: '/Events',    label: 'Events',   Icon: Calendar },
-  { to: '/Memorial',  label: 'Memorial', Icon: Milestone },
   { to: '/Info',      label: 'Info',     Icon: Info },
   { to: '/Beta',      label: 'Beta',     Icon: FlaskConical },
 ]
