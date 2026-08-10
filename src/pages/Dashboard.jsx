@@ -18,7 +18,7 @@ export default function Dashboard() {
       {/* Hero */}
       <section className="px-8 pb-16 pt-28 text-center">
         <h1 className="mb-4 font-mono text-4xl font-bold tracking-tight text-fg md:text-5xl">
-          Game Access Center <span className="italic text-accent">NEXT</span>
+          Game Access Center<span className="ml-[0.28em] italic text-accent">NEXT</span>
         </h1>
         <p className="mx-auto mb-9 max-w-md text-[15px] text-fg2">
           Browser games, built in and ready to play.
@@ -34,13 +34,13 @@ export default function Dashboard() {
 
       {/* Item of the Day */}
       {item && (
-        <section className="mx-auto max-w-2xl px-8 pb-14">
-          <div className="mb-3 flex items-baseline justify-between">
+        <section className="mx-auto max-w-2xl px-8 pb-14 text-center">
+          <div className="mb-3 flex items-baseline justify-center gap-2.5">
             <span className="section-label">{item.type} of the Day</span>
-            <span className="font-mono text-[10px] tracking-wider text-fg2">CHANGES DAILY</span>
+            <span className="font-mono text-[10px] tracking-wider text-fg2">· CHANGES DAILY</span>
           </div>
 
-          <div className="rounded-xl border border-line bg-s1 p-6">
+          <div className="rounded-xl border border-line bg-s1 p-7">
             <span
               className={`inline-block rounded border px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.14em] ${cfg.text} ${cfg.bg} ${cfg.border}`}
             >
@@ -50,7 +50,7 @@ export default function Dashboard() {
             <h2 className="mt-3 font-mono text-xl font-semibold text-fg">{item.title}</h2>
             <p className="mt-1.5 text-sm text-fg2">{item.description}</p>
 
-            <div className="mt-5 flex items-center gap-5">
+            <div className="mt-6 flex items-center justify-center gap-5">
               {item.internal ? (
                 <Link
                   to={item.url}
@@ -79,18 +79,19 @@ export default function Dashboard() {
         </section>
       )}
 
-      {/* Quick access */}
-      <section className="mx-auto max-w-2xl px-8 pb-20">
+      {/* Quick access. Flex-wrap rather than a grid so a short final row
+          stays centred instead of hanging off to the left. */}
+      <section className="mx-auto max-w-2xl px-8 pb-20 text-center">
         <div className="mb-3">
           <span className="section-label">Quick Access</span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        <div className="flex flex-wrap justify-center gap-2.5">
           {quickLinks.map(({ to, label, desc }) => (
             <Link
               key={to}
               to={to}
-              className="card-hover rounded-lg border border-line bg-s1 px-4 py-3.5"
+              className="card-hover w-48 rounded-lg border border-line bg-s1 px-4 py-3.5"
             >
               <div className="font-mono text-[13px] font-medium text-fg">{label}</div>
               <div className="mt-0.5 text-xs text-fg2">{desc}</div>

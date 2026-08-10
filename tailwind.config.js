@@ -17,7 +17,7 @@ export default {
         fg3: '#3d4450',
 
         // One accent, plus a hue per data category
-        accent: '#4f8ef7',
+        accent: '#4fd1e9',
         purple: '#a855f7',
         amber: '#f5a623',
         red: '#f85149',

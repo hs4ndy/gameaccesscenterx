@@ -1,14 +1,4 @@
-import { libraryItems } from '../data/library'
-
 export default function Info() {
-  const count = libraryItems.length
-
-  const facts = [
-    { label: 'Library', value: `${count} ${count === 1 ? 'item' : 'items'}` },
-    { label: 'Featured', value: 'Rotates daily' },
-    { label: 'Built-in games', value: 'Play in-app' },
-  ]
-
   return (
     <div className="min-h-screen px-8 py-12">
       <div className="mx-auto max-w-2xl">
@@ -33,15 +23,6 @@ export default function Info() {
             <p>
               Built to be fast and stay out of the way, with a clean interface for school gaming.
             </p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            {facts.map(({ label, value }) => (
-              <div key={label} className="rounded-lg border border-line bg-s0 px-4 py-3.5">
-                <div className="section-label">{label}</div>
-                <div className="mt-1.5 font-mono text-[13px] font-medium text-fg">{value}</div>
-              </div>
-            ))}
           </div>
 
           <div className="mt-8 border-t border-line pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg2">
