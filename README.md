@@ -16,7 +16,7 @@ npm run lint    # eslint
 ### Add or remove a library item
 
 Everything in the Library comes from one array: **`src/data/library.js`**. Add a
-block to `libraryItems`, delete one, or edit the text — that's the whole job.
+block to `libraryItems`, delete one, or edit the text. That's the whole job.
 The Library page's item count and filter buttons, and the Info page's count, all
 read from that array, so they update on their own.
 
@@ -34,15 +34,15 @@ Each item looks like:
 }
 ```
 
-`type` picks the emoji and colors, defined in `typeConfig` at the bottom of the
-same file. The Library filter bar only shows types that currently have items, so
+`type` picks the tag label and colour, defined in `typeConfig` at the bottom of
+the same file. The Library filter bar only shows types that currently have items, so
 unused categories stay hidden until you add something to them.
 
 ### Add a new built-in game
 
 Three steps:
 
-1. Create the page — `src/pages/MyCoolGame.jsx`. Copy `src/pages/TicTacToe.jsx`
+1. Create the page, `src/pages/MyCoolGame.jsx`. Copy `src/pages/TicTacToe.jsx`
    as a starting point; it's self-contained.
 2. Register the route in `src/App.jsx`, next to the `/TicTacToe` route.
 3. Add an entry to `libraryItems` with `internal: true` and `url: '/MyCoolGame'`.
@@ -61,12 +61,12 @@ Three steps:
 
 ## Design system
 
-Dark, typographic, technical. Pure black base, one green accent, no icons and
-no imagery — hierarchy comes from type and colour alone.
+Dark, typographic, technical. Pure black base, one blue accent, no icons and
+no imagery. Hierarchy comes from type and colour alone.
 
 **Everything is a token.** Colours are defined once in `tailwind.config.js` (and
 mirrored as CSS variables in `src/index.css`). Use the token names, never raw
-hex — that way a restyle is a one-line change instead of a find-and-replace.
+hex. That way a restyle is a one-line change instead of a find-and-replace.
 
 | Token | Value | Use |
 |---|---|---|
@@ -77,27 +77,27 @@ hex — that way a restyle is a one-line change instead of a find-and-replace.
 | `line2` | `#2a2a2a` | stronger borders, click targets |
 | `fg` | `#f0f4f8` | primary text |
 | `fg2` | `#7a8694` | secondary text, labels |
-| `fg3` | `#3d4450` | **decoration only — too dim to read** |
-| `accent` | `#3fb950` | the one brand colour |
-| `blue` `purple` `amber` `red` | — | category / state hues |
+| `fg3` | `#3d4450` | **decoration only, too dim to read** |
+| `accent` | `#4f8ef7` | the one brand colour |
+| `purple` `amber` `red` | see config | category / state hues |
 
 `fg3` is the trap: it looks fine in isolation and is unreadable in context. Keep
 it for placeholder text and nothing else. If something looks too dim, moving it
 from `fg3` to `fg2` is usually the whole fix.
 
-**Type.** JetBrains Mono for all chrome — headings, labels, buttons, numbers.
+**Type.** JetBrains Mono for all chrome: headings, labels, buttons, numbers.
 Inter for prose paragraphs only. Numbers use `tabular-nums` so scores don't
 shift the layout as they change.
 
 **Labels.** One rule, `.section-label` in `index.css`, used for every small caps
 label. Don't hand-roll per-section label styles.
 
-**Category colour.** Each library type gets a hue applied as a family — 10%
+**Category colour.** Each library type gets a hue applied as a family of 10%
 background, 40% border, full-strength text. Defined in `typeConfig` in
 `src/data/library.js`.
 
-**Motion.** Deliberately minimal: a 160ms opacity fade on page change, 100–120ms
-colour transitions on hover. No movement, no pulsing, no glow — no `box-shadow`
+**Motion.** Deliberately minimal: a 160ms opacity fade on page change, 100-120ms
+colour transitions on hover. No movement, no pulsing, no glow, and no `box-shadow`
 or `text-shadow` anywhere. `prefers-reduced-motion` is honoured.
 
 ## Project structure
@@ -117,8 +117,24 @@ src/
     News.jsx  Events.jsx  Info.jsx  Suggestions.jsx
 ```
 
-The top nav is hidden on the home page — the Quick Access cards serve that
-purpose there — and appears on every other page.
+The top nav is hidden on the home page, where the Quick Access cards serve that
+purpose, and appears on every other page.
+
+## Suggestions page: no delivery yet
+
+The Suggestions form no longer lists what people submit. Be aware of what that
+means today: this is a static site with no server, so a submission is only
+buffered into the submitter's own `localStorage` under `gacn_suggestions`. It is
+not transmitted anywhere, and it is not readable by you.
+
+To actually collect them you need one of:
+
+- a hosted form endpoint (Formspree, Basin, Google Forms) posted to from
+  `handleSubmit`, which needs no backend of your own; or
+- a Vercel serverless function under `api/` writing to a store such as Vercel
+  KV, Postgres, or a GitHub repo file via the API.
+
+Until one of those is wired up, the page collects nothing you can read.
 
 ## Deploying
 

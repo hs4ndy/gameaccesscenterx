@@ -7,11 +7,11 @@ export default function News() {
           Updates &amp; announcements
         </p>
 
-        {/* Empty, and saying so plainly — not a spinner, not an error. */}
+        {/* Empty, and saying so plainly. Not a spinner, not an error. */}
         <div className="mt-10 rounded-xl border border-line bg-s1 px-8 py-14 text-center">
           <p className="font-mono text-sm text-fg">Nothing posted yet</p>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-fg2">
-            This page is working — there just aren&apos;t any updates written yet. New games and
+            This page is working. There just aren&apos;t any updates written yet. New games and
             site changes get announced here when they land.
           </p>
         </div>

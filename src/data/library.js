@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// THE LIBRARY — this is the only file you need to edit to add/remove items.
+// THE LIBRARY: the only file you need to edit to add or remove items.
 //
 // To add an item, copy the block below and change the values:
 //
@@ -14,7 +14,7 @@
 //   },
 //
 // Filters on the Library page and the count on the Info page are generated from
-// this array, so they update on their own — no other file needs touching.
+// this array, so they update on their own. No other file needs touching.
 //
 // Adding a NEW built-in game (internal: true) also needs a page component and a
 // route: create src/pages/MyCoolGame.jsx, then add it to src/App.jsx the same
@@ -35,7 +35,7 @@ export const libraryItems = [
   },
 ]
 
-// Date-based deterministic "Item of the Day" — same item all day, changes at midnight
+// Date-based deterministic "Item of the Day": same item all day, changes at midnight
 export function getItemOfTheDay() {
   if (libraryItems.length === 0) return null
   const today = new Date().toDateString()
@@ -47,7 +47,7 @@ export function getItemOfTheDay() {
   return libraryItems[index]
 }
 
-// Colour is the data encoding — one hue per type, used as a family:
+// Colour is the data encoding: one hue per type, used as a family of
 // 10% background / 40% border / full-strength text. A reader learns the hue once.
 // Keep all three so categories still work when you add items back; the Library
 // filter bar only shows the ones actually in use.
@@ -60,15 +60,15 @@ export const typeConfig = {
   },
   'Game Website': {
     tag: 'SITE',
-    text: 'text-blue',
-    bg: 'bg-blue/10',
-    border: 'border-blue/40',
-  },
-  Proxys: {
-    tag: 'PROXY',
     text: 'text-purple',
     bg: 'bg-purple/10',
     border: 'border-purple/40',
+  },
+  Proxys: {
+    tag: 'PROXY',
+    text: 'text-amber',
+    bg: 'bg-amber/10',
+    border: 'border-amber/40',
   },
 }
 

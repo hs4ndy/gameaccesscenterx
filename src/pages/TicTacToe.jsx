@@ -58,10 +58,10 @@ export default function TicTacToe() {
           2 player · Classic strategy
         </p>
 
-        {/* Score — mono so the digits don't shift the layout as they change */}
+        {/* Score: mono so the digits don't shift the layout as they change */}
         <div className="mt-8 grid grid-cols-3 gap-2.5 text-center">
           {[
-            { label: 'Player X', key: 'X',    color: 'text-blue' },
+            { label: 'Player X', key: 'X',    color: 'text-accent' },
             { label: 'Draws',    key: 'Draw', color: 'text-fg2' },
             { label: 'Player O', key: 'O',    color: 'text-red' },
           ].map(({ label, key, color }) => (
@@ -83,7 +83,7 @@ export default function TicTacToe() {
           ) : (
             <span className="text-fg2">
               Next ·{' '}
-              <span className={xIsNext ? 'text-blue' : 'text-red'}>
+              <span className={xIsNext ? 'text-accent' : 'text-red'}>
                 {xIsNext ? 'X' : 'O'}
               </span>
             </span>
@@ -107,7 +107,7 @@ export default function TicTacToe() {
                 }`}
               >
                 {cell && (
-                  <span className={cell === 'X' ? 'text-blue' : 'text-red'}>{cell}</span>
+                  <span className={cell === 'X' ? 'text-accent' : 'text-red'}>{cell}</span>
                 )}
               </button>
             )

@@ -13,7 +13,7 @@ export default function Layout() {
   const location = useLocation()
 
   // The home page already has the Quick Access cards, so the nav bar would be
-  // redundant there — it only appears once you're inside one of the pages.
+  // redundant there. It only appears once you're inside one of the pages.
   const showNav = location.pathname !== '/Dashboard'
 
   return (

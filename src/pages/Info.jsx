@@ -23,8 +23,8 @@ export default function Info() {
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-fg2">
             <p>
               <span className="font-mono font-medium text-fg">Game Access Center Next</span> is a
-              hub for browser games you can play straight from this page — no downloads, no
-              installs.
+              hub for browser games you can play straight from this page, with no downloads
+              and no installs.
             </p>
             <p>
               Browse the library, filter by type, or search for something specific. The home page

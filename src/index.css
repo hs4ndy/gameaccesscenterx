@@ -12,8 +12,8 @@
   --line2: #2a2a2a;
   --fg: #f0f4f8;
   --fg2: #7a8694;
-  --fg3: #3d4450; /* decoration only — too dim for anything readable */
-  --accent: #3fb950;
+  --fg3: #3d4450; /* decoration only, too dim for anything readable */
+  --accent: #4f8ef7;
 }
 
 * { box-sizing: border-box; }
@@ -48,7 +48,7 @@ body {
 .card-hover { transition: background-color 0.12s ease, border-color 0.12s ease; }
 .card-hover:hover {
   background-color: var(--s2);
-  border-color: rgba(63, 185, 80, 0.35);
+  border-color: rgba(79, 142, 247, 0.35);
 }
 
 @media (prefers-reduced-motion: reduce) {

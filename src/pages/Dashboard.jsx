@@ -18,7 +18,7 @@ export default function Dashboard() {
       {/* Hero */}
       <section className="px-8 pb-16 pt-28 text-center">
         <h1 className="mb-4 font-mono text-4xl font-bold tracking-tight text-fg md:text-5xl">
-          Game Access Center <span className="text-accent">NEXT</span>
+          Game Access Center <span className="italic text-accent">NEXT</span>
         </h1>
         <p className="mx-auto mb-9 max-w-md text-[15px] text-fg2">
           Browser games, built in and ready to play.
