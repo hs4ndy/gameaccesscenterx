@@ -55,7 +55,7 @@ export default function Info() {
           </div>
 
           <div className="mt-6 pt-6 border-t border-[#2a2a2a] text-xs text-gray-600">
-            Version 0.0.7 · Last Updated {new Date().toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' })}
+            Version 1.0 · Last Updated {new Date().toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' })}
           </div>
         </div>
       </div>

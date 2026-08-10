@@ -11,7 +11,7 @@ export default function Dashboard() {
       {/* Hero */}
       <section className="px-8 py-24 text-center">
         <h1 className="mb-3 text-5xl font-extrabold tracking-tight text-white md:text-6xl">
-          Game Access Center Next
+          Game Access Center NEXT
         </h1>
         <p className="mx-auto mb-8 max-w-lg text-lg text-gray-400">
           Browser games, built in and ready to play.
