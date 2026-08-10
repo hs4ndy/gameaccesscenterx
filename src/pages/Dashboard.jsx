@@ -14,9 +14,9 @@ export default function Dashboard() {
   const cfg = item ? (typeConfig[item.type] || DEFAULT_TYPE_STYLE) : DEFAULT_TYPE_STYLE
 
   return (
-    <div className="min-h-screen">
+    <div className="w-full">
       {/* Hero */}
-      <section className="px-8 pb-16 pt-28 text-center">
+      <section className="px-8 pb-14 text-center">
         <h1 className="mb-4 font-mono text-4xl font-bold tracking-tight text-fg md:text-5xl">
           Game Access Center<span className="ml-[0.28em] italic text-accent">NEXT</span>
         </h1>
@@ -81,7 +81,7 @@ export default function Dashboard() {
 
       {/* Quick access. Flex-wrap rather than a grid so a short final row
           stays centred instead of hanging off to the left. */}
-      <section className="mx-auto max-w-2xl px-8 pb-20 text-center">
+      <section className="mx-auto max-w-2xl px-8 text-center">
         <div className="mb-3">
           <span className="section-label">Quick Access</span>
         </div>

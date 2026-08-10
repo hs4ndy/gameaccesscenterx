@@ -40,8 +40,11 @@ export default function Layout() {
         </header>
       )}
 
-      <main className="flex-1">
-        <div key={location.pathname} className="page-enter">
+      {/* Pages sit in the vertical middle of whatever space is left. min-height
+          rather than a fixed height, so content taller than the screen simply
+          flows and scrolls instead of being cut off at the top. */}
+      <main className="flex flex-1 flex-col">
+        <div key={location.pathname} className="page-enter flex flex-1 flex-col justify-center">
           <Outlet />
         </div>
       </main>

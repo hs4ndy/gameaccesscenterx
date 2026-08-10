@@ -44,7 +44,7 @@ export default function TicTacToe() {
   const winLine = result?.line ?? []
 
   return (
-    <div className="min-h-screen px-8 py-12">
+    <div className="w-full px-8 py-12">
       <div className="mx-auto max-w-sm">
         <Link
           to="/Library"

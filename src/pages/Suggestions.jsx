@@ -34,7 +34,7 @@ export default function Suggestions() {
   }
 
   return (
-    <div className="min-h-screen px-8 py-12">
+    <div className="w-full px-8 py-12">
       <div className="mx-auto max-w-2xl">
         <h1 className="font-mono text-3xl font-bold text-fg">Suggestions</h1>
         <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2">
