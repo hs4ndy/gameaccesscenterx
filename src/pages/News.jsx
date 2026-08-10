@@ -1,24 +1,19 @@
-import { Newspaper } from 'lucide-react'
-
 export default function News() {
   return (
-    <div className="min-h-screen px-8 py-10">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="mb-6 text-4xl font-extrabold text-green-400 glow-text">Latest News</h1>
+    <div className="min-h-screen px-8 py-12">
+      <div className="mx-auto max-w-2xl">
+        <h1 className="font-mono text-3xl font-bold text-fg">News</h1>
+        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2">
+          Updates &amp; announcements
+        </p>
 
-        <div className="rounded-xl border border-[#2a2a2a] bg-[#141414] p-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-500/15">
-              <Newspaper size={18} className="text-green-400" />
-            </div>
-            <h2 className="text-lg font-semibold text-white">News &amp; Updates</h2>
-          </div>
-
-          <div className="flex flex-col items-center justify-center py-10 text-center">
-            <div className="mb-3 text-4xl">📭</div>
-            <p className="text-gray-400 font-medium">No news right now!</p>
-            <p className="mt-1 text-sm text-gray-600">Check back soon for updates.</p>
-          </div>
+        {/* Empty, and saying so plainly — not a spinner, not an error. */}
+        <div className="mt-10 rounded-xl border border-line bg-s1 px-8 py-14 text-center">
+          <p className="font-mono text-sm text-fg">Nothing posted yet</p>
+          <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-fg2">
+            This page is working — there just aren&apos;t any updates written yet. New games and
+            site changes get announced here when they land.
+          </p>
         </div>
       </div>
     </div>

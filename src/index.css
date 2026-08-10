@@ -1,41 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --s0: #000000;
+  --s1: #0d0d0d;
+  --s2: #111111;
+  --line: #1e1e1e;
+  --line2: #2a2a2a;
+  --fg: #f0f4f8;
+  --fg2: #7a8694;
+  --fg3: #3d4450; /* decoration only — too dim for anything readable */
+  --accent: #3fb950;
+}
+
 * { box-sizing: border-box; }
 
 body {
-  background-color: #0a0a0a;
-  color: #f9fafb;
-  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
   margin: 0;
+  background-color: var(--s0);
+  color: var(--fg);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #111; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+::-webkit-scrollbar-track { background: var(--s0); }
+::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* One label rule, repeated everywhere instead of hand-tuned per section. */
+.section-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg2);
 }
-.page-enter { animation: fadeIn 0.25s ease forwards; }
 
-@keyframes glow-pulse {
-  0%, 100% { text-shadow: 0 0 20px rgba(34,197,94,0.4); }
-  50%       { text-shadow: 0 0 40px rgba(34,197,94,0.9); }
-}
-.glow-text { animation: glow-pulse 3s ease-in-out infinite; }
+/* Motion is deliberately minimal: opacity only, short, no movement, no glow. */
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+.page-enter { animation: fadeIn 0.16s ease-out both; }
 
-.card-hover {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
+.card-hover { transition: background-color 0.12s ease, border-color 0.12s ease; }
 .card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(34,197,94,0.15);
-  border-color: rgba(34,197,94,0.4) !important;
+  background-color: var(--s2);
+  border-color: rgba(63, 185, 80, 0.35);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

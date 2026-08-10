@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { Search, ExternalLink, Play, SlidersHorizontal } from 'lucide-react'
 import { libraryItems, typeConfig, DEFAULT_TYPE_STYLE } from '../data/library'
 
 export default function Library() {
@@ -24,70 +23,69 @@ export default function Library() {
     })
   }, [query, filter])
 
+  const isFiltering = Boolean(query) || filter !== 'All'
+
   return (
-    <div className="min-h-screen px-8 py-10">
-      {/* Header */}
+    <div className="min-h-screen px-8 py-12">
       <div className="mx-auto max-w-5xl">
-        <h1 className="mb-1 text-4xl font-extrabold text-green-400 glow-text">Library</h1>
-        <p className="mb-6 text-sm text-gray-500">
+        <h1 className="font-mono text-3xl font-bold text-fg">Library</h1>
+        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2">
           {libraryItems.length} {libraryItems.length === 1 ? 'item' : 'items'} available
         </p>
 
-        {/* Search + Filter */}
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row">
-          <div className="relative flex-1">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
-            <input
-              type="text"
-              placeholder="Search for items..."
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              className="w-full rounded-lg border border-[#2a2a2a] bg-[#141414] py-2.5 pl-9 pr-4 text-sm text-white placeholder-gray-500 outline-none transition focus:border-green-500/60 focus:ring-1 focus:ring-green-500/30"
-            />
-          </div>
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal size={14} className="text-gray-500 shrink-0" />
-            <div className="flex gap-1.5 flex-wrap">
-              {filterOptions.map(opt => (
-                <button
-                  key={opt}
-                  onClick={() => setFilter(opt)}
-                  className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
-                    filter === opt
-                      ? 'bg-green-500 text-black'
-                      : 'border border-[#2a2a2a] bg-[#141414] text-gray-400 hover:text-white hover:border-green-500/40'
-                  }`}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
+        {/* Search + filters */}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <input
+            type="text"
+            placeholder="Search the library…"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            className="flex-1 rounded-lg border border-line bg-s1 px-4 py-2.5 text-sm text-fg placeholder-fg3 outline-none transition-colors duration-100 focus:border-accent/40"
+          />
+          <div className="flex flex-wrap gap-1.5">
+            {filterOptions.map(opt => (
+              <button
+                key={opt}
+                onClick={() => setFilter(opt)}
+                className={`rounded-lg border px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-100 ${
+                  filter === opt
+                    ? 'border-accent/40 bg-accent/10 text-accent'
+                    : 'border-line bg-s1 text-fg2 hover:text-fg'
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Results count */}
-        {query || filter !== 'All' ? (
-          <p className="mb-4 text-xs text-gray-500">
-            Showing {filtered.length} of {libraryItems.length} items
-            {filter !== 'All' && <span className="ml-1">· Filtered by <span className="text-green-400">{filter}</span></span>}
+        {isFiltering && (
+          <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-fg2">
+            Showing {filtered.length} of {libraryItems.length}
+            {filter !== 'All' && ` · ${filter}`}
           </p>
-        ) : null}
+        )}
 
-        {/* Grid */}
+        {/* Results */}
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="mb-3 text-4xl">🔍</div>
-            <div className="text-lg font-semibold text-white">No results found</div>
-            <div className="mt-1 text-sm text-gray-500">Try a different search or filter</div>
+          <div className="mt-16 border-t border-line pt-16 text-center">
+            <p className="font-mono text-sm text-fg">
+              {query ? `Nothing matches “${query}”` : `No ${filter} items yet`}
+            </p>
+            <p className="mx-auto mt-2 max-w-sm text-sm text-fg2">
+              {query
+                ? 'The library is small right now, so most searches come up empty. Try clearing the filters.'
+                : 'Nothing has been added to this category yet.'}
+            </p>
             <button
               onClick={() => { setQuery(''); setFilter('All') }}
-              className="mt-4 rounded-lg border border-[#2a2a2a] px-4 py-2 text-sm text-gray-400 hover:text-white transition-colors"
+              className="mt-6 rounded-lg border border-line bg-s1 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2 transition-colors duration-100 hover:text-fg"
             >
               Clear filters
             </button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map(item => (
               <LibraryCard key={item.id} item={item} />
             ))}
@@ -102,45 +100,35 @@ function LibraryCard({ item }) {
   const cfg = typeConfig[item.type] || DEFAULT_TYPE_STYLE
 
   return (
-    <div className={`card-hover flex flex-col rounded-xl border border-[#2a2a2a] bg-[#141414] overflow-hidden`}>
-      {/* Thumbnail / icon area */}
-      <div className={`flex h-32 items-center justify-center text-5xl ${cfg.bg}`}>
-        {cfg.emoji}
-      </div>
+    <div className="card-hover flex flex-col rounded-xl border border-line bg-s1 p-5">
+      <span
+        className={`self-start rounded border px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.14em] ${cfg.text} ${cfg.bg} ${cfg.border}`}
+      >
+        {cfg.tag}
+      </span>
 
-      {/* Content */}
-      <div className="flex flex-1 flex-col p-4">
-        <div className="mb-1">
-          <h3 className="text-sm font-semibold text-white leading-tight">{item.title}</h3>
-        </div>
-        <p className="mb-3 text-xs text-gray-500 flex-1 leading-relaxed">{item.description}</p>
+      <h3 className="mt-3 font-mono text-[15px] font-semibold leading-snug text-fg">
+        {item.title}
+      </h3>
+      <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fg2">{item.description}</p>
 
-        <div className="flex items-center justify-between">
-          <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${cfg.color} ${cfg.bg}`}>
-            {item.type}
-          </span>
-
-          {item.internal ? (
-            <Link
-              to={item.url}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-green-500 px-3 py-1.5 text-xs font-semibold text-black hover:bg-green-400 transition-colors"
-            >
-              <Play size={11} />
-              Play
-            </Link>
-          ) : (
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-green-500 px-3 py-1.5 text-xs font-semibold text-black hover:bg-green-400 transition-colors"
-            >
-              <ExternalLink size={11} />
-              Visit
-            </a>
-          )}
-        </div>
-      </div>
+      {item.internal ? (
+        <Link
+          to={item.url}
+          className="mt-5 self-start rounded bg-accent px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-s0 transition-colors duration-100 hover:bg-accent/85"
+        >
+          Play
+        </Link>
+      ) : (
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 self-start rounded border border-line2 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-fg transition-colors duration-100 hover:border-accent/40 hover:text-accent"
+        >
+          Visit
+        </a>
+      )}
     </div>
   )
 }

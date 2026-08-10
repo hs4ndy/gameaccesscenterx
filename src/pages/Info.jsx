@@ -1,61 +1,52 @@
-import { Info as InfoIcon, Gamepad2, BookOpen, Star } from 'lucide-react'
 import { libraryItems } from '../data/library'
 
 export default function Info() {
   const count = libraryItems.length
 
+  const facts = [
+    { label: 'Library', value: `${count} ${count === 1 ? 'item' : 'items'}` },
+    { label: 'Featured', value: 'Rotates daily' },
+    { label: 'Built-in games', value: 'Play in-app' },
+  ]
+
   return (
-    <div className="min-h-screen px-8 py-10">
-      <div className="mx-auto max-w-3xl">
-        <h1 className="mb-6 text-4xl font-extrabold text-green-400 glow-text">Information</h1>
+    <div className="min-h-screen px-8 py-12">
+      <div className="mx-auto max-w-2xl">
+        <h1 className="font-mono text-3xl font-bold text-fg">Info</h1>
+        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2">
+          About this site
+        </p>
 
-        <div className="rounded-xl border border-[#2a2a2a] bg-[#141414] p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-500/15">
-              <InfoIcon size={18} className="text-green-400" />
-            </div>
-            <h2 className="text-lg font-semibold text-white">About</h2>
-          </div>
+        <div className="mt-10 rounded-xl border border-line bg-s1 p-8">
+          <span className="section-label">About</span>
 
-          <div className="space-y-4 text-sm text-gray-300 leading-relaxed">
+          <div className="mt-4 space-y-4 text-sm leading-relaxed text-fg2">
             <p>
-              Welcome to <span className="text-green-400 font-semibold">Game Access Center Next</span>!
-              This website is your central hub for discovering and accessing a curated list of
-              browser games.
+              <span className="font-mono font-medium text-fg">Game Access Center Next</span> is a
+              hub for browser games you can play straight from this page — no downloads, no
+              installs.
             </p>
             <p>
-              Our library is constantly growing. You can browse all available items, filter them
-              by type, and search for specific titles. The homepage also features a{' '}
-              <span className="text-white font-medium">"Game of the Day"</span> that
-              changes automatically every 24 hours.
+              Browse the library, filter by type, or search for something specific. The home page
+              features one pick that rotates automatically every 24 hours.
             </p>
             <p>
-              This project was built to showcase a clean, modern, and satisfying user interface
-              for school gaming.
+              Built to be fast and stay out of the way, with a clean interface for school gaming.
             </p>
           </div>
 
-          {/* Feature highlights */}
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {[
-              { Icon: BookOpen, label: 'Curated Library', desc: `${count} ${count === 1 ? 'item' : 'items'} available` },
-              { Icon: Star, label: 'Item of the Day', desc: 'Changes every 24h' },
-              { Icon: Gamepad2, label: 'Built-in Games', desc: 'Play directly in-app' },
-            ].map(({ Icon, label, desc }) => (
-              <div key={label} className="rounded-lg border border-[#2a2a2a] bg-[#0f0f0f] p-4 text-center">
-                <div className="mb-2 flex justify-center">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-500/15">
-                    <Icon size={15} className="text-green-400" />
-                  </div>
-                </div>
-                <div className="text-sm font-semibold text-white">{label}</div>
-                <div className="mt-0.5 text-xs text-gray-500">{desc}</div>
+          <div className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {facts.map(({ label, value }) => (
+              <div key={label} className="rounded-lg border border-line bg-s0 px-4 py-3.5">
+                <div className="section-label">{label}</div>
+                <div className="mt-1.5 font-mono text-[13px] font-medium text-fg">{value}</div>
               </div>
             ))}
           </div>
 
-          <div className="mt-6 pt-6 border-t border-[#2a2a2a] text-xs text-gray-600">
-            Version 1.0 · Last Updated {new Date().toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' })}
+          <div className="mt-8 border-t border-line pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg2">
+            Version 1.0 · Updated{' '}
+            {new Date().toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' })}
           </div>
         </div>
       </div>

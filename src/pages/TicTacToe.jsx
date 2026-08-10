@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, RotateCcw } from 'lucide-react'
 
 const WINS = [
   [0,1,2],[3,4,5],[6,7,8], // rows
@@ -45,42 +44,46 @@ export default function TicTacToe() {
   const winLine = result?.line ?? []
 
   return (
-    <div className="min-h-screen px-8 py-10">
+    <div className="min-h-screen px-8 py-12">
       <div className="mx-auto max-w-sm">
-        <div className="mb-6 flex items-center gap-3">
-          <Link to="/Library" className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-white transition-colors">
-            <ArrowLeft size={14} />
-            Library
-          </Link>
-        </div>
+        <Link
+          to="/Library"
+          className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg2 transition-colors duration-100 hover:text-fg"
+        >
+          Back to Library
+        </Link>
 
-        <h1 className="mb-1 text-4xl font-extrabold text-green-400 glow-text">Tic Tac Toe</h1>
-        <p className="mb-6 text-sm text-gray-500">2 player · Classic strategy game</p>
+        <h1 className="mt-5 font-mono text-3xl font-bold text-fg">Tic Tac Toe</h1>
+        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2">
+          2 player · Classic strategy
+        </p>
 
-        {/* Score board */}
-        <div className="mb-6 grid grid-cols-3 gap-2 text-center">
+        {/* Score — mono so the digits don't shift the layout as they change */}
+        <div className="mt-8 grid grid-cols-3 gap-2.5 text-center">
           {[
-            { label: 'Player X', key: 'X', color: 'text-blue-400', bg: 'bg-blue-500/10 border-blue-500/20' },
-            { label: 'Draws',    key: 'Draw', color: 'text-gray-400', bg: 'bg-white/5 border-white/10' },
-            { label: 'Player O', key: 'O', color: 'text-red-400', bg: 'bg-red-500/10 border-red-500/20' },
-          ].map(({ label, key, color, bg }) => (
-            <div key={key} className={`rounded-lg border ${bg} px-2 py-3`}>
-              <div className={`text-2xl font-bold ${color}`}>{scores[key]}</div>
-              <div className="text-xs text-gray-500 mt-0.5">{label}</div>
+            { label: 'Player X', key: 'X',    color: 'text-blue' },
+            { label: 'Draws',    key: 'Draw', color: 'text-fg2' },
+            { label: 'Player O', key: 'O',    color: 'text-red' },
+          ].map(({ label, key, color }) => (
+            <div key={key} className="rounded-lg border border-line bg-s1 px-2 py-3">
+              <div className={`font-mono text-2xl font-bold tabular-nums ${color}`}>
+                {scores[key]}
+              </div>
+              <div className="section-label mt-1">{label}</div>
             </div>
           ))}
         </div>
 
         {/* Status */}
-        <div className="mb-4 rounded-lg border border-[#2a2a2a] bg-[#141414] px-4 py-2.5 text-center text-sm font-medium">
+        <div className="mt-3 rounded-lg border border-line bg-s1 px-4 py-3 text-center font-mono text-xs uppercase tracking-[0.14em]">
           {result ? (
             result.winner === 'Draw'
-              ? <span className="text-gray-400">It's a draw!</span>
-              : <span className="text-green-400">🎉 Player {result.winner} wins!</span>
+              ? <span className="text-fg2">Draw</span>
+              : <span className="text-accent">Player {result.winner} wins</span>
           ) : (
-            <span>
-              Next Player:{' '}
-              <span className={xIsNext ? 'text-blue-400' : 'text-red-400'}>
+            <span className="text-fg2">
+              Next ·{' '}
+              <span className={xIsNext ? 'text-blue' : 'text-red'}>
                 {xIsNext ? 'X' : 'O'}
               </span>
             </span>
@@ -88,37 +91,33 @@ export default function TicTacToe() {
         </div>
 
         {/* Board */}
-        <div className="mb-5 grid grid-cols-3 gap-2">
+        <div className="mt-3 grid grid-cols-3 gap-2.5">
           {board.map((cell, i) => {
             const isWinCell = winLine.includes(i)
             return (
               <button
                 key={i}
                 onClick={() => handleClick(i)}
-                className={`flex h-24 items-center justify-center rounded-xl border text-4xl font-black transition-all duration-150 ${
+                className={`flex h-24 items-center justify-center rounded-xl border font-mono text-3xl font-bold transition-colors duration-100 ${
                   isWinCell
-                    ? 'border-green-500 bg-green-500/20 shadow-lg shadow-green-500/25'
+                    ? 'border-accent/40 bg-accent/10'
                     : cell
-                    ? 'border-[#2a2a2a] bg-[#1a1a1a] cursor-default'
-                    : 'border-[#2a2a2a] bg-[#141414] hover:bg-[#1e1e1e] hover:border-green-500/30 cursor-pointer active:scale-95'
+                    ? 'cursor-default border-line2 bg-s2'
+                    : 'cursor-pointer border-line2 bg-s1 hover:border-accent/40 hover:bg-s2'
                 }`}
               >
                 {cell && (
-                  <span className={cell === 'X' ? 'text-blue-400' : 'text-red-400'}>
-                    {cell}
-                  </span>
+                  <span className={cell === 'X' ? 'text-blue' : 'text-red'}>{cell}</span>
                 )}
               </button>
             )
           })}
         </div>
 
-        {/* New game button */}
         <button
           onClick={reset}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#2a2a2a] bg-[#141414] py-3 text-sm font-semibold text-gray-300 transition-colors hover:bg-[#1e1e1e] hover:text-white hover:border-green-500/30"
+          className="mt-3 w-full rounded-lg border border-line bg-s1 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-fg2 transition-colors duration-100 hover:border-accent/40 hover:text-accent"
         >
-          <RotateCcw size={15} />
           New Game
         </button>
       </div>

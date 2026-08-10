@@ -1,15 +1,12 @@
 import { Outlet, NavLink, useLocation } from 'react-router-dom'
-import {
-  Home, BookOpen, Newspaper, Calendar, Info, MessageSquare,
-} from 'lucide-react'
 
 const navItems = [
-  { to: '/Dashboard',   label: 'Home',        Icon: Home },
-  { to: '/Library',     label: 'Library',     Icon: BookOpen },
-  { to: '/News',        label: 'News',        Icon: Newspaper },
-  { to: '/Events',      label: 'Events',      Icon: Calendar },
-  { to: '/Info',        label: 'Info',        Icon: Info },
-  { to: '/Suggestions', label: 'Suggestions', Icon: MessageSquare },
+  { to: '/Dashboard',   label: 'Home' },
+  { to: '/Library',     label: 'Library' },
+  { to: '/News',        label: 'News' },
+  { to: '/Events',      label: 'Events' },
+  { to: '/Info',        label: 'Info' },
+  { to: '/Suggestions', label: 'Suggestions' },
 ]
 
 export default function Layout() {
@@ -20,24 +17,23 @@ export default function Layout() {
   const showNav = location.pathname !== '/Dashboard'
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#0a0a0a]">
+    <div className="flex min-h-screen flex-col bg-s0">
       {showNav && (
-        <header className="shrink-0 border-b border-[#1e1e1e] bg-[#111]">
+        <header className="shrink-0 border-b border-line bg-s1">
           <nav className="flex items-center justify-center gap-1 px-6 py-3">
-            {navItems.map(({ to, label, Icon }) => (
+            {navItems.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors duration-150 ${
+                  `rounded px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-100 ${
                     isActive
-                      ? 'bg-green-500/15 text-green-400 font-medium'
-                      : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                      ? 'bg-accent/10 text-accent'
+                      : 'text-fg2 hover:text-fg'
                   }`
                 }
               >
-                <Icon size={16} className="shrink-0" />
-                <span>{label}</span>
+                {label}
               </NavLink>
             ))}
           </nav>

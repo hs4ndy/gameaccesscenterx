@@ -47,12 +47,29 @@ export function getItemOfTheDay() {
   return libraryItems[index]
 }
 
-// Styling per item type. Keep all three so categories still work when you add
-// items back — the Library filter bar only shows the ones actually in use.
+// Colour is the data encoding — one hue per type, used as a family:
+// 10% background / 40% border / full-strength text. A reader learns the hue once.
+// Keep all three so categories still work when you add items back; the Library
+// filter bar only shows the ones actually in use.
 export const typeConfig = {
-  Game: { emoji: '🎮', color: 'text-purple-400', bg: 'bg-purple-900/30', border: 'border-purple-700/50' },
-  'Game Website': { emoji: '🌐', color: 'text-blue-400', bg: 'bg-blue-900/30', border: 'border-blue-700/50' },
-  Proxys: { emoji: '🔗', color: 'text-green-400', bg: 'bg-green-900/30', border: 'border-green-700/50' },
+  Game: {
+    tag: 'GAME',
+    text: 'text-accent',
+    bg: 'bg-accent/10',
+    border: 'border-accent/40',
+  },
+  'Game Website': {
+    tag: 'SITE',
+    text: 'text-blue',
+    bg: 'bg-blue/10',
+    border: 'border-blue/40',
+  },
+  Proxys: {
+    tag: 'PROXY',
+    text: 'text-purple',
+    bg: 'bg-purple/10',
+    border: 'border-purple/40',
+  },
 }
 
 export const DEFAULT_TYPE_STYLE = typeConfig.Game

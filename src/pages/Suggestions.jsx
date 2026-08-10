@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { MessageSquare, Lightbulb, Send } from 'lucide-react'
 
 const STORAGE_KEY = 'gacn_suggestions'
 const LEGACY_STORAGE_KEY = 'gacx_suggestions' // pre-rename key
@@ -29,7 +28,9 @@ function loadSuggestions() {
 function saveSuggestions(suggestions) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(suggestions))
-  } catch {}
+  } catch {
+    // storage unavailable (private mode, quota) — the list still works in-session
+  }
 }
 
 export default function Suggestions() {
@@ -54,72 +55,75 @@ export default function Suggestions() {
   }
 
   return (
-    <div className="min-h-screen px-8 py-10">
+    <div className="min-h-screen px-8 py-12">
       <div className="mx-auto max-w-2xl">
-        <h1 className="mb-6 text-4xl font-extrabold text-green-400 glow-text">Suggestions</h1>
+        <h1 className="font-mono text-3xl font-bold text-fg">Suggestions</h1>
+        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2">
+          Request a game · Report a problem
+        </p>
 
-        {/* Welcome card */}
-        <div className="mb-6 rounded-xl border border-[#2a2a2a] bg-[#141414] p-6">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-500/15">
-              <Lightbulb size={18} className="text-green-400" />
-            </div>
-            <h2 className="text-lg font-semibold text-white">Got an idea?</h2>
-          </div>
-          <p className="text-sm text-gray-300 mb-2">
-            Want a game added, or spotted something broken? Leave it below and it'll show up
-            in the list for everyone to see.
-          </p>
-          <p className="text-sm text-gray-400">
-            Every suggestion helps decide what gets built next.
-          </p>
-        </div>
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="mt-10 rounded-xl border border-line bg-s1 p-6">
+          <span className="section-label">New suggestion</span>
 
-        {/* Suggestions form */}
-        <div className="rounded-xl border border-[#2a2a2a] bg-[#141414] p-6">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-500/15">
-              <MessageSquare size={18} className="text-green-400" />
-            </div>
-            <h2 className="text-lg font-semibold text-white">Suggestions</h2>
-          </div>
+          <textarea
+            value={input}
+            onChange={e => setInput(e.target.value)}
+            placeholder="Want a game added, or spotted something broken? Say so here…"
+            rows={4}
+            className="mt-4 w-full resize-none rounded-lg border border-line bg-s0 px-4 py-3 text-sm text-fg placeholder-fg3 outline-none transition-colors duration-100 focus:border-accent/40"
+          />
 
-          <form onSubmit={handleSubmit} className="mb-6">
-            <textarea
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              placeholder="Share your suggestions here..."
-              rows={4}
-              className="w-full rounded-lg border border-[#2a2a2a] bg-[#0f0f0f] px-4 py-3 text-sm text-white placeholder-gray-600 outline-none resize-none transition focus:border-green-500/60 focus:ring-1 focus:ring-green-500/30"
-            />
-            {submitted && (
-              <p className="mt-2 text-xs text-green-400">✓ Suggestion submitted, thanks!</p>
-            )}
+          <div className="mt-3 flex items-center gap-4">
             <button
               type="submit"
               disabled={!input.trim()}
-              className="mt-3 inline-flex items-center gap-2 rounded-lg bg-green-500 px-4 py-2 text-sm font-semibold text-black hover:bg-green-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="rounded bg-accent px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-s0 transition-colors duration-100 hover:bg-accent/85 disabled:cursor-not-allowed disabled:opacity-30"
             >
-              <Send size={14} />
-              Submit Suggestion
+              Submit
             </button>
-          </form>
+            {submitted && (
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+                Saved
+              </span>
+            )}
+          </div>
+        </form>
 
-          {/* Suggestion list */}
-          <div>
-            <h3 className="mb-3 text-sm font-semibold text-gray-400">
-              All Suggestions ({suggestions.length})
-            </h3>
+        {/* List */}
+        <div className="mt-10">
+          <div className="mb-3 flex items-baseline justify-between">
+            <span className="section-label">All suggestions</span>
+            <span className="font-mono text-[10px] tracking-wider text-fg2">
+              {suggestions.length}
+            </span>
+          </div>
+
+          {suggestions.length === 0 ? (
+            <div className="rounded-xl border border-line bg-s1 px-8 py-12 text-center">
+              <p className="font-mono text-sm text-fg">No suggestions yet</p>
+              <p className="mx-auto mt-2 max-w-sm text-sm text-fg2">
+                Be the first — anything you submit shows up here.
+              </p>
+            </div>
+          ) : (
             <div className="space-y-2">
               {suggestions.map(s => (
-                <div key={s.id} className="rounded-lg border border-[#2a2a2a] bg-[#0f0f0f] px-4 py-3">
-                  <p className="text-sm text-white">{s.message}</p>
-                  <p className="mt-1 text-xs text-gray-600">{s.date}</p>
+                <div key={s.id} className="rounded-lg border border-line bg-s1 px-4 py-3.5">
+                  <p className="text-sm leading-relaxed text-fg">{s.message}</p>
+                  <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fg2">
+                    {s.date}
+                  </p>
                 </div>
               ))}
             </div>
-          </div>
+          )}
         </div>
+
+        <p className="mt-6 text-xs leading-relaxed text-fg2">
+          Suggestions are saved in this browser only — they aren&apos;t sent anywhere, and won&apos;t
+          appear for anyone else.
+        </p>
       </div>
     </div>
   )
