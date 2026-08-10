@@ -1,4 +1,4 @@
-# Game Access Center X
+# Game Access Center Next
 
 A React + Vite single-page site, styled with Tailwind, deployed on Vercel.
 

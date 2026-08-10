@@ -19,14 +19,14 @@ export default function Info() {
 
           <div className="space-y-4 text-sm text-gray-300 leading-relaxed">
             <p>
-              Welcome to <span className="text-green-400 font-semibold">Game Access Center X</span>!
+              Welcome to <span className="text-green-400 font-semibold">Game Access Center Next</span>!
               This website is your central hub for discovering and accessing a curated list of
-              browser games and game websites.
+              browser games.
             </p>
             <p>
               Our library is constantly growing. You can browse all available items, filter them
               by type, and search for specific titles. The homepage also features a{' '}
-              <span className="text-white font-medium">"Game/Website of the Day"</span> that
+              <span className="text-white font-medium">"Game of the Day"</span> that
               changes automatically every 24 hours.
             </p>
             <p>

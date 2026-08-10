@@ -4,7 +4,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        gacx: {
+        gacn: {
           bg: '#0a0a0a',
           sidebar: '#111111',
           card: '#1a1a1a',

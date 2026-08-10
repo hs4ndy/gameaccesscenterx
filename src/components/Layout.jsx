@@ -41,7 +41,7 @@ export default function Layout() {
             </div>
             {sidebarOpen && (
               <div className="min-w-0">
-                <div className="text-sm font-bold text-white leading-tight truncate">Game Access Center X</div>
+                <div className="text-sm font-bold text-white leading-tight truncate">Game Access Center Next</div>
                 <div className="text-[10px] text-gray-500 mt-0.5">Version 0.0.7 (Beta)</div>
               </div>
             )}
@@ -94,7 +94,7 @@ export default function Layout() {
             <button onClick={() => setSidebarOpen(v => !v)} className="text-gray-400 hover:text-white">
               <Menu size={20} />
             </button>
-            <span className="font-bold text-white text-sm">GACX</span>
+            <span className="font-bold text-white text-sm">GACN</span>
           </div>
 
           <div key={location.pathname} className="page-enter">

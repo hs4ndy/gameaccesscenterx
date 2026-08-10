@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { MessageSquare, FlaskConical, Send } from 'lucide-react'
 
-const STORAGE_KEY = 'gacx_suggestions'
+const STORAGE_KEY = 'gacn_suggestions'
+const LEGACY_STORAGE_KEY = 'gacx_suggestions' // pre-rename key
 const DEFAULT_SUGGESTIONS = [
   { id: 1, message: 'Add an event!', date: '2/21/2026' },
 ]
@@ -9,7 +10,17 @@ const DEFAULT_SUGGESTIONS = [
 function loadSuggestions() {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
-    return stored ? JSON.parse(stored) : DEFAULT_SUGGESTIONS
+    if (stored) return JSON.parse(stored)
+
+    // One-time carry-over so suggestions saved under the old name survive the rename
+    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY)
+    if (legacy) {
+      localStorage.setItem(STORAGE_KEY, legacy)
+      localStorage.removeItem(LEGACY_STORAGE_KEY)
+      return JSON.parse(legacy)
+    }
+
+    return DEFAULT_SUGGESTIONS
   } catch {
     return DEFAULT_SUGGESTIONS
   }
@@ -56,8 +67,8 @@ export default function Beta() {
             <h2 className="text-lg font-semibold text-white">Hello, Tester!</h2>
           </div>
           <p className="text-sm text-gray-300 mb-2">
-            Welcome to Game Access Center X! This website is your central hub for discovering
-            and accessing a list of browser games and game websites.
+            Welcome to Game Access Center Next! This website is your central hub for discovering
+            and accessing a list of browser games.
           </p>
           <p className="text-sm text-gray-400">
             🎉 Congrats — you're one of the first people to try this site! Do not share it!!!

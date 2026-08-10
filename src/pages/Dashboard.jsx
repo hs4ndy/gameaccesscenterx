@@ -23,10 +23,10 @@ export default function Dashboard() {
           </div>
 
           <h1 className="glow-text mb-3 text-5xl font-extrabold tracking-tight text-white md:text-6xl">
-            Game Access Center X
+            Game Access Center Next
           </h1>
           <p className="mx-auto mb-8 max-w-lg text-lg text-gray-400">
-            From games to game websites, we truly have it all.
+            Browser games, built in and ready to play.
           </p>
 
           <Link
@@ -110,7 +110,7 @@ export default function Dashboard() {
               { to: '/Events',   label: 'Events',   emoji: '📅', desc: 'Upcoming events' },
               { to: '/News',     label: 'News',     emoji: '📰', desc: 'Latest updates' },
               { to: '/Beta',     label: 'Beta',     emoji: '🧪', desc: 'Leave feedback' },
-              { to: '/Info',     label: 'Info',     emoji: 'ℹ️',  desc: 'About GACX' },
+              { to: '/Info',     label: 'Info',     emoji: 'ℹ️',  desc: 'About GACN' },
             ].map(({ to, label, emoji, desc }) => (
               <Link
                 key={to}
