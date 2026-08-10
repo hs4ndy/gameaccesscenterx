@@ -51,12 +51,12 @@ Three steps:
 
 | What | Where |
 |---|---|
-| Site name in the sidebar + version number | `src/components/Layout.jsx` |
+| Top nav links | `navItems` in `src/components/Layout.jsx` |
+| Which pages hide the top nav | `showNav` in `src/components/Layout.jsx` |
 | Site name in the hero + tagline | `src/pages/Dashboard.jsx` |
+| Quick Access cards on the home page | `src/pages/Dashboard.jsx` |
 | Browser tab title | `index.html` |
-| The orange "BETA VERSION" banner | `src/components/Layout.jsx` (top of `Layout`) |
-| Sidebar nav links | `navItems` in `src/components/Layout.jsx` |
-| About text | `src/pages/Info.jsx` |
+| About text + version number | `src/pages/Info.jsx` |
 | News / Events placeholder pages | `src/pages/News.jsx`, `src/pages/Events.jsx` |
 
 ## Project structure
@@ -66,15 +66,18 @@ src/
   App.jsx              routes
   main.jsx             entry point
   components/
-    Layout.jsx         sidebar, beta banner, page shell
+    Layout.jsx         top nav + page shell
   data/
     library.js         ← the library contents live here
   pages/
     Dashboard.jsx      home / hero / item of the day
     Library.jsx        searchable + filterable grid
     TicTacToe.jsx      built-in game
-    News.jsx  Events.jsx  Info.jsx  Beta.jsx
+    News.jsx  Events.jsx  Info.jsx  Suggestions.jsx
 ```
+
+The top nav is hidden on the home page — the Quick Access cards serve that
+purpose there — and appears on every other page.
 
 ## Deploying
 
@@ -83,7 +86,7 @@ catch errors before they hit the deploy.
 
 ## Known lint noise
 
-`npm run lint` currently reports 3 errors and 1 warning that predate this
-setup — two are false positives on components destructured as `Icon` and used in
-JSX, one is an intentional empty `catch {}` in `Beta.jsx`. They don't affect the
-build. Fixing them means adjusting `eslint.config.js`.
+`npm run lint` currently reports a few errors that predate this setup — false
+positives on components destructured as `Icon` and used in JSX, plus an
+intentional empty `catch {}` in `Suggestions.jsx`. They don't affect the build.
+Fixing them means adjusting `eslint.config.js`.

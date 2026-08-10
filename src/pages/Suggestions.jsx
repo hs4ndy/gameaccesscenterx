@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { MessageSquare, FlaskConical, Send } from 'lucide-react'
+import { MessageSquare, Lightbulb, Send } from 'lucide-react'
 
 const STORAGE_KEY = 'gacn_suggestions'
 const LEGACY_STORAGE_KEY = 'gacx_suggestions' // pre-rename key
@@ -32,7 +32,7 @@ function saveSuggestions(suggestions) {
   } catch {}
 }
 
-export default function Beta() {
+export default function Suggestions() {
   const [suggestions, setSuggestions] = useState(loadSuggestions)
   const [input, setInput] = useState('')
   const [submitted, setSubmitted] = useState(false)
@@ -56,23 +56,22 @@ export default function Beta() {
   return (
     <div className="min-h-screen px-8 py-10">
       <div className="mx-auto max-w-2xl">
-        <h1 className="mb-6 text-4xl font-extrabold text-green-400 glow-text">Beta</h1>
+        <h1 className="mb-6 text-4xl font-extrabold text-green-400 glow-text">Suggestions</h1>
 
         {/* Welcome card */}
         <div className="mb-6 rounded-xl border border-[#2a2a2a] bg-[#141414] p-6">
           <div className="flex items-center gap-3 mb-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-500/15">
-              <FlaskConical size={18} className="text-green-400" />
+              <Lightbulb size={18} className="text-green-400" />
             </div>
-            <h2 className="text-lg font-semibold text-white">Hello, Tester!</h2>
+            <h2 className="text-lg font-semibold text-white">Got an idea?</h2>
           </div>
           <p className="text-sm text-gray-300 mb-2">
-            Welcome to Game Access Center Next! This website is your central hub for discovering
-            and accessing a list of browser games.
+            Want a game added, or spotted something broken? Leave it below and it'll show up
+            in the list for everyone to see.
           </p>
           <p className="text-sm text-gray-400">
-            🎉 Congrats — you're one of the first people to try this site! Do not share it!!!
-            If you have any suggestions, leave them below.
+            Every suggestion helps decide what gets built next.
           </p>
         </div>
 

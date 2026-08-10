@@ -5,7 +5,7 @@ import Library from './pages/Library'
 import News from './pages/News'
 import Events from './pages/Events'
 import Info from './pages/Info'
-import Beta from './pages/Beta'
+import Suggestions from './pages/Suggestions'
 import TicTacToe from './pages/TicTacToe'
 
 export default function App() {
@@ -19,7 +19,9 @@ export default function App() {
           <Route path="/News" element={<News />} />
           <Route path="/Events" element={<Events />} />
           <Route path="/Info" element={<Info />} />
-          <Route path="/Beta" element={<Beta />} />
+          <Route path="/Suggestions" element={<Suggestions />} />
+          {/* Old /Beta links keep working */}
+          <Route path="/Beta" element={<Navigate to="/Suggestions" replace />} />
           <Route path="/TicTacToe" element={<TicTacToe />} />
           <Route path="*" element={<Navigate to="/Dashboard" replace />} />
         </Route>

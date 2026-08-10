@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, ExternalLink, Gamepad2 } from 'lucide-react'
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { getItemOfTheDay, typeConfig, DEFAULT_TYPE_STYLE } from '../data/library'
 
 export default function Dashboard() {
@@ -9,34 +9,21 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative overflow-hidden px-8 py-24 text-center">
-        {/* Subtle radial green glow behind text */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-96 w-96 rounded-full bg-green-500/10 blur-3xl" />
-        </div>
+      <section className="px-8 py-24 text-center">
+        <h1 className="mb-3 text-5xl font-extrabold tracking-tight text-white md:text-6xl">
+          Game Access Center Next
+        </h1>
+        <p className="mx-auto mb-8 max-w-lg text-lg text-gray-400">
+          Browser games, built in and ready to play.
+        </p>
 
-        <div className="relative">
-          <div className="mb-4 flex items-center justify-center gap-2">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-500">
-              <Gamepad2 size={26} className="text-black" />
-            </div>
-          </div>
-
-          <h1 className="glow-text mb-3 text-5xl font-extrabold tracking-tight text-white md:text-6xl">
-            Game Access Center Next
-          </h1>
-          <p className="mx-auto mb-8 max-w-lg text-lg text-gray-400">
-            Browser games, built in and ready to play.
-          </p>
-
-          <Link
-            to="/Library"
-            className="inline-flex items-center gap-2 rounded-lg bg-green-500 px-6 py-3 text-sm font-semibold text-black transition-all hover:bg-green-400 hover:shadow-lg hover:shadow-green-500/25 active:scale-95"
-          >
-            Browse Library
-            <ArrowRight size={16} />
-          </Link>
-        </div>
+        <Link
+          to="/Library"
+          className="inline-flex items-center gap-2 rounded-lg bg-green-500 px-6 py-3 text-sm font-semibold text-black transition-all hover:bg-green-400 hover:shadow-lg hover:shadow-green-500/25 active:scale-95"
+        >
+          Browse Library
+          <ArrowRight size={16} />
+        </Link>
       </section>
 
       {/* Item of the Day — hidden if the library is empty */}
@@ -109,7 +96,7 @@ export default function Dashboard() {
               { to: '/Library',  label: 'Library',  emoji: '📚', desc: 'Browse all items' },
               { to: '/Events',   label: 'Events',   emoji: '📅', desc: 'Upcoming events' },
               { to: '/News',     label: 'News',     emoji: '📰', desc: 'Latest updates' },
-              { to: '/Beta',     label: 'Beta',     emoji: '🧪', desc: 'Leave feedback' },
+              { to: '/Suggestions', label: 'Suggestions', emoji: '💡', desc: 'Share an idea' },
               { to: '/Info',     label: 'Info',     emoji: 'ℹ️',  desc: 'About GACN' },
             ].map(({ to, label, emoji, desc }) => (
               <Link
