@@ -23,7 +23,7 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col bg-[#0a0a0a]">
       {showNav && (
         <header className="shrink-0 border-b border-[#1e1e1e] bg-[#111]">
-          <nav className="flex items-center gap-1 px-6 py-3">
+          <nav className="flex items-center justify-center gap-1 px-6 py-3">
             {navItems.map(({ to, label, Icon }) => (
               <NavLink
                 key={to}

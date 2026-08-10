@@ -20,8 +20,6 @@ export default function App() {
           <Route path="/Events" element={<Events />} />
           <Route path="/Info" element={<Info />} />
           <Route path="/Suggestions" element={<Suggestions />} />
-          {/* Old /Beta links keep working */}
-          <Route path="/Beta" element={<Navigate to="/Suggestions" replace />} />
           <Route path="/TicTacToe" element={<TicTacToe />} />
           <Route path="*" element={<Navigate to="/Dashboard" replace />} />
         </Route>
