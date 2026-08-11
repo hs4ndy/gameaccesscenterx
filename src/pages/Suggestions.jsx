@@ -34,41 +34,41 @@ export default function Suggestions() {
   }
 
   return (
-    <div className="w-full px-8 py-12">
-      <div className="mx-auto max-w-2xl">
-        <h1 className="font-mono text-3xl font-bold text-fg">Suggestions</h1>
-        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2">
+    <div className="w-full px-10 py-12">
+      <div className="mx-auto max-w-4xl">
+        <h1 className="font-mono text-5xl font-bold text-fg">Suggestions</h1>
+        <p className="mt-2.5 font-mono text-sm uppercase tracking-[0.14em] text-fg2">
           Request a game · Report a problem
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-10 rounded-xl border border-line bg-s1 p-6">
+        <form onSubmit={handleSubmit} className="mt-12 rounded-2xl border border-line bg-s1 p-10">
           <span className="section-label">New suggestion</span>
 
           <textarea
             value={input}
             onChange={e => setInput(e.target.value)}
             placeholder="Want a game added, or spotted something broken? Say so here…"
-            rows={5}
-            className="mt-4 w-full resize-none rounded-lg border border-line bg-s0 px-4 py-3 text-sm text-fg placeholder-fg3 outline-none transition-colors duration-100 focus:border-accent/40"
+            rows={6}
+            className="mt-5 w-full resize-none rounded-xl border border-line bg-s0 px-6 py-5 text-lg text-fg placeholder-fg3 outline-none transition-colors duration-100 focus:border-accent/40"
           />
 
-          <div className="mt-3 flex items-center gap-4">
+          <div className="mt-5 flex items-center gap-5">
             <button
               type="submit"
               disabled={!input.trim()}
-              className="rounded bg-accent px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-s0 transition-colors duration-100 hover:bg-accent/85 disabled:cursor-not-allowed disabled:opacity-30"
+              className="rounded-lg bg-accent px-7 py-3.5 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-s0 transition-colors duration-100 hover:bg-accent/85 disabled:cursor-not-allowed disabled:opacity-30"
             >
               Submit
             </button>
             {submitted && (
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
+              <span className="font-mono text-sm uppercase tracking-[0.14em] text-accent">
                 Thanks for the suggestion
               </span>
             )}
           </div>
         </form>
 
-        <p className="mt-5 text-xs leading-relaxed text-fg2">
+        <p className="mt-6 text-base leading-relaxed text-fg2">
           Suggestions aren&apos;t posted publicly on the site.
         </p>
       </div>

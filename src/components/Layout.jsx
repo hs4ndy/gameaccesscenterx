@@ -20,13 +20,13 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col bg-s0">
       {showNav && (
         <header className="shrink-0 border-b border-line bg-s1">
-          <nav className="flex items-center justify-center gap-1 px-6 py-3">
+          <nav className="flex items-center justify-center gap-2 px-6 py-4">
             {navItems.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `rounded px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-100 ${
+                  `rounded px-4 py-2 font-mono text-[13px] font-medium uppercase tracking-[0.14em] transition-colors duration-100 ${
                     isActive
                       ? 'bg-accent/10 text-accent'
                       : 'text-fg2 hover:text-fg'

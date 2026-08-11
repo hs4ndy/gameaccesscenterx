@@ -44,38 +44,38 @@ export default function TicTacToe() {
   const winLine = result?.line ?? []
 
   return (
-    <div className="w-full px-8 py-12">
-      <div className="mx-auto max-w-sm">
+    <div className="w-full px-10 py-10">
+      <div className="mx-auto max-w-xl">
         <Link
           to="/Library"
-          className="font-mono text-[10px] uppercase tracking-[0.14em] text-fg2 transition-colors duration-100 hover:text-fg"
+          className="font-mono text-xs uppercase tracking-[0.14em] text-fg2 transition-colors duration-100 hover:text-fg"
         >
           Back to Library
         </Link>
 
-        <h1 className="mt-5 font-mono text-3xl font-bold text-fg">Tic Tac Toe</h1>
-        <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg2">
+        <h1 className="mt-6 font-mono text-5xl font-bold text-fg">Tic Tac Toe</h1>
+        <p className="mt-2.5 font-mono text-sm uppercase tracking-[0.14em] text-fg2">
           2 player · Classic strategy
         </p>
 
         {/* Score: mono so the digits don't shift the layout as they change */}
-        <div className="mt-8 grid grid-cols-3 gap-2.5 text-center">
+        <div className="mt-8 grid grid-cols-3 gap-4 text-center">
           {[
             { label: 'Player X', key: 'X',    color: 'text-accent' },
             { label: 'Draws',    key: 'Draw', color: 'text-fg2' },
             { label: 'Player O', key: 'O',    color: 'text-red' },
           ].map(({ label, key, color }) => (
-            <div key={key} className="rounded-lg border border-line bg-s1 px-2 py-3">
-              <div className={`font-mono text-2xl font-bold tabular-nums ${color}`}>
+            <div key={key} className="rounded-xl border border-line bg-s1 px-3 py-4">
+              <div className={`font-mono text-4xl font-bold tabular-nums ${color}`}>
                 {scores[key]}
               </div>
-              <div className="section-label mt-1">{label}</div>
+              <div className="section-label mt-1.5">{label}</div>
             </div>
           ))}
         </div>
 
         {/* Status */}
-        <div className="mt-3 rounded-lg border border-line bg-s1 px-4 py-3 text-center font-mono text-xs uppercase tracking-[0.14em]">
+        <div className="mt-4 rounded-xl border border-line bg-s1 px-5 py-4 text-center font-mono text-base uppercase tracking-[0.14em]">
           {result ? (
             result.winner === 'Draw'
               ? <span className="text-fg2">Draw</span>
@@ -91,14 +91,14 @@ export default function TicTacToe() {
         </div>
 
         {/* Board */}
-        <div className="mt-3 grid grid-cols-3 gap-2.5">
+        <div className="mt-4 grid grid-cols-3 gap-4">
           {board.map((cell, i) => {
             const isWinCell = winLine.includes(i)
             return (
               <button
                 key={i}
                 onClick={() => handleClick(i)}
-                className={`flex h-24 items-center justify-center rounded-xl border font-mono text-3xl font-bold transition-colors duration-100 ${
+                className={`flex h-32 items-center justify-center rounded-2xl border font-mono text-6xl font-bold transition-colors duration-100 ${
                   isWinCell
                     ? 'border-accent/40 bg-accent/10'
                     : cell
@@ -116,7 +116,7 @@ export default function TicTacToe() {
 
         <button
           onClick={reset}
-          className="mt-3 w-full rounded-lg border border-line bg-s1 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-fg2 transition-colors duration-100 hover:border-accent/40 hover:text-accent"
+          className="mt-4 w-full rounded-xl border border-line bg-s1 py-4 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-fg2 transition-colors duration-100 hover:border-accent/40 hover:text-accent"
         >
           New Game
         </button>
